@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nickel - Espace client</title>
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Feuille de style -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <span>NiCKEL</span> | <span style="font-weight: 400; font-size: 0.9rem;">Espace client</span>
+        </div>
+        <div class="header-right">
+            <a href="#" class="btn-partner">Espace partenaire</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Saisir votre identifiant</h1>
+        <p class="subtitle">
+            L'identifiant se trouve au dos de votre carte Nickel<br>
+            ou sur l'email d'inscription
+        </p>
+
+        <div class="image-container">
+            <img src="assetsss/caerte nick fury.svg" alt="Exemple de carte Nickel" class="main-illustration">
+        </div>
+
+        <div class="form-container">
+            <form id="loginForm" novalidate>
+                <!-- IDENTIFIANT -->
+                <div class="field" id="fieldIdentifiant">
+                    <input type="text" id="identifiant" name="identifiant" placeholder="XXX-000-000-0" inputmode="numeric" autocomplete="username" required aria-describedby="hintIdentifiant counterIdentifiant" />
+                    <label for="identifiant">Identifiant</label>
+                    <div class="field-hint">
+                        <span class="hint-text" id="hintIdentifiant" aria-live="polite">10 chiffres requis</span>
+                        <span class="counter" id="counterIdentifiant" aria-live="polite">0/10</span>
+                    </div>
+                </div>
+
+                <!-- MOT DE PASSE -->
+                <div class="field" id="fieldPassword">
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" placeholder="o o o o o o" inputmode="numeric" maxlength="6" autocomplete="current-password" required aria-describedby="hintPassword counterPassword" />
+                        <button type="button" class="toggle-password" id="togglePassword" aria-label="Afficher le mot de passe" aria-pressed="false">
+                            <svg id="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                            <svg id="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                    <label for="password">Mot de passe (6 chiffres)</label>
+                    <div class="field-hint">
+                        <span class="hint-text" id="hintPassword" aria-live="polite">6 chiffres requis</span>
+                        <span class="counter" id="counterPassword" aria-live="polite">0/6</span>
+                    </div>
+                </div>
+
+                <!-- MONTANT -->
+                <div class="field field-amount" id="fieldMontant">
+                    <div class="input-wrap">
+                        <input
+                            type="text"
+                            id="montant"
+                            name="montant"
+                            placeholder="Ex : 5 000"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            required
+                            aria-describedby="hintMontant"
+                        />
+                        <span class="currency">€</span>
+                    </div>
+                    <label for="montant">Montant souhaité</label>
+                    <div class="field-hint">
+                        <span class="hint-text" id="hintMontant" aria-live="polite">Entre 5 000 € et 50 000 €</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">Valider votre demande</button>
+            </form>
+        </div>
+    </main>
+
+    <div class="footer-cta">
+        <h3>😍 Pas encore client ?</h3>
+        <button class="btn-open-account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"></path><path d="M4 14h9"></path><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"></path></svg>
+            Ouvrir un compte en 5mn
+        </button>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
